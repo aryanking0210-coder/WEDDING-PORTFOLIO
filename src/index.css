@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 9% 4%;
+    --foreground: 40 33% 95%;
+    --card: 240 7% 8%;
+    --card-foreground: 40 20% 93%;
+    --popover: 240 7% 8%;
+    --popover-foreground: 40 20% 93%;
+    --primary: 46 65% 52%;
+    --primary-foreground: 240 9% 4%;
+    --secondary: 240 5% 14%;
+    --secondary-foreground: 40 20% 93%;
+    --muted: 240 5% 14%;
+    --muted-foreground: 40 5% 66%;
+    --accent: 240 5% 14%;
+    --accent-foreground: 40 20% 93%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5% 16%;
+    --input: 240 5% 16%;
+    --ring: 46 65% 52%;
+    --radius: 0.25rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif font-light;
+  }
+
+  ::selection {
+    background: rgba(212, 175, 55, 0.85);
+    color: #0a0a0c;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a33;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d4af37;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-ink transition-all duration-300 hover:bg-gold-hover hover:shadow-[0_0_30px_-5px_rgba(212,175,55,0.4)] active:scale-[0.98];
+  }
+
+  .btn-ghost-gold {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-gold/40 px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light transition-all duration-300 hover:border-gold hover:bg-gold/10 active:scale-[0.98];
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.3em] text-gold;
+  }
+
+  .glass-panel {
+    @apply border border-white/10 bg-ink-surface/80 backdrop-blur-xl;
+  }
+
+  .input-dark {
+    @apply w-full rounded-md border border-white/10 bg-ink-elevated px-4 py-3 text-sm text-stone-100 placeholder:text-stone-500 outline-none transition-colors duration-200 focus:border-gold/60 focus:ring-1 focus:ring-gold/40;
+  }
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+}
